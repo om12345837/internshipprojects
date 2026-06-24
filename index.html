@@ -1,0 +1,867 @@
+
+Index · HTML
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alex Sharma — Frontend Developer</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0e0e0e;
+    --paper: #f5f2eb;
+    --accent: #c84b2f;
+    --accent-light: #f0d6cf;
+    --muted: #6b6761;
+    --border: #d4d0c8;
+    --card-bg: #ffffff;
+    --mono: 'Space Mono', monospace;
+    --sans: 'Space Grotesk', sans-serif;
+  }
+ 
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+ 
+  html { scroll-behavior: smooth; }
+ 
+  body {
+    font-family: var(--sans);
+    background: var(--paper);
+    color: var(--ink);
+    font-size: 16px;
+    line-height: 1.65;
+    overflow-x: hidden;
+  }
+ 
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: var(--paper);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+ 
+  .nav-logo {
+    font-family: var(--mono);
+    font-size: 14px;
+    color: var(--ink);
+    text-decoration: none;
+    letter-spacing: -0.02em;
+  }
+  .nav-logo span { color: var(--accent); }
+ 
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+  .nav-links a {
+    font-size: 13px;
+    font-weight: 500;
+    text-decoration: none;
+    color: var(--muted);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+ 
+  .nav-toggle {
+    display: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+    flex-direction: column;
+    gap: 5px;
+    padding: 4px;
+  }
+  .nav-toggle span {
+    display: block;
+    width: 22px;
+    height: 2px;
+    background: var(--ink);
+    transition: all 0.3s;
+  }
+  .mobile-menu {
+    display: none;
+    position: fixed;
+    top: 60px; left: 0; right: 0;
+    background: var(--paper);
+    border-bottom: 1px solid var(--border);
+    padding: 1.5rem 2rem;
+    z-index: 99;
+  }
+  .mobile-menu.open { display: block; }
+  .mobile-menu a {
+    display: block;
+    padding: 0.75rem 0;
+    font-size: 15px;
+    font-weight: 500;
+    text-decoration: none;
+    color: var(--ink);
+    border-bottom: 1px solid var(--border);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .mobile-menu a:last-child { border-bottom: none; }
+ 
+  /* ── SECTIONS ── */
+  section { padding: 5rem 0; }
+ 
+  .container-narrow {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+ 
+  .section-tag {
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1rem;
+  }
+ 
+  h1, h2, h3 {
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+  }
+ 
+  /* ── HERO ── */
+  #home {
+    padding-top: 9rem;
+    padding-bottom: 5rem;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+  }
+ 
+  .hero-eyebrow {
+    font-family: var(--mono);
+    font-size: 13px;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    margin-bottom: 1.5rem;
+  }
+ 
+  .hero-name {
+    font-size: clamp(3rem, 8vw, 6.5rem);
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    line-height: 0.95;
+    margin-bottom: 1.5rem;
+  }
+ 
+  .hero-name .highlight {
+    display: block;
+    color: var(--accent);
+    position: relative;
+  }
+ 
+  .hero-tagline {
+    font-size: clamp(1rem, 2vw, 1.25rem);
+    color: var(--muted);
+    max-width: 520px;
+    margin-bottom: 2.5rem;
+    font-weight: 400;
+  }
+ 
+  .hero-cta {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+ 
+  .btn-primary-custom {
+    background: var(--ink);
+    color: var(--paper);
+    font-family: var(--sans);
+    font-size: 14px;
+    font-weight: 600;
+    padding: 0.875rem 2rem;
+    border: 2px solid var(--ink);
+    text-decoration: none;
+    letter-spacing: 0.02em;
+    transition: all 0.2s;
+    display: inline-block;
+  }
+  .btn-primary-custom:hover {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: white;
+  }
+ 
+  .btn-outline-custom {
+    background: transparent;
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 14px;
+    font-weight: 600;
+    padding: 0.875rem 2rem;
+    border: 2px solid var(--border);
+    text-decoration: none;
+    letter-spacing: 0.02em;
+    transition: all 0.2s;
+    display: inline-block;
+  }
+  .btn-outline-custom:hover {
+    border-color: var(--ink);
+    color: var(--ink);
+  }
+ 
+  .hero-scroll {
+    margin-top: 4rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .scroll-line {
+    width: 40px;
+    height: 1px;
+    background: var(--border);
+  }
+ 
+  /* ── SKILLS ── */
+  #skills { background: var(--ink); color: var(--paper); }
+ 
+  #skills .section-tag { color: var(--accent); }
+ 
+  #skills h2 { color: var(--paper); }
+ 
+  .skills-intro {
+    color: #9e9b96;
+    font-size: 1rem;
+    max-width: 560px;
+    margin-bottom: 3rem;
+  }
+ 
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1px;
+    background: #2a2a28;
+    border: 1px solid #2a2a28;
+  }
+ 
+  .skill-card {
+    background: var(--ink);
+    padding: 2rem;
+    transition: background 0.2s;
+  }
+  .skill-card:hover { background: #1a1a18; }
+ 
+  .skill-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 6px;
+    background: var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.25rem;
+    font-size: 20px;
+  }
+ 
+  .skill-card h3 {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--paper);
+    margin-bottom: 0.5rem;
+    letter-spacing: -0.01em;
+  }
+ 
+  .skill-card p {
+    font-size: 13px;
+    color: #7a7874;
+    line-height: 1.55;
+  }
+ 
+  .tech-tags {
+    margin-top: 3rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+ 
+  .tech-tag {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.05em;
+    padding: 0.4rem 0.875rem;
+    border: 1px solid #2a2a28;
+    color: #7a7874;
+    text-transform: uppercase;
+  }
+ 
+  /* ── PROJECTS ── */
+  #projects { background: var(--paper); }
+ 
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+ 
+  .project-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .project-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 32px rgba(0,0,0,0.08);
+  }
+ 
+  .project-thumb {
+    height: 200px;
+    position: relative;
+    overflow: hidden;
+  }
+ 
+  .project-thumb-inner {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3rem;
+  }
+ 
+  .thumb-weather { background: linear-gradient(135deg, #dbeafe, #bfdbfe); }
+  .thumb-todo { background: linear-gradient(135deg, #fce7f3, #fbcfe8); }
+  .thumb-quiz { background: linear-gradient(135deg, #dcfce7, #bbf7d0); }
+  .thumb-gallery { background: linear-gradient(135deg, #fef3c7, #fde68a); }
+ 
+  .project-badge {
+    position: absolute;
+    top: 1rem; left: 1rem;
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    background: var(--ink);
+    color: var(--paper);
+    padding: 0.3rem 0.625rem;
+  }
+ 
+  .project-body {
+    padding: 1.5rem;
+  }
+ 
+  .project-body h3 {
+    font-size: 1.1rem;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.5rem;
+  }
+ 
+  .project-body p {
+    font-size: 14px;
+    color: var(--muted);
+    margin-bottom: 1.25rem;
+    line-height: 1.6;
+  }
+ 
+  .project-links {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+  }
+  .project-links a {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+    transition: color 0.2s;
+  }
+  .project-links a:hover { color: var(--accent); }
+  .project-links a svg { width: 14px; height: 14px; }
+ 
+  .project-stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.375rem;
+    margin-bottom: 1.25rem;
+  }
+  .stack-tag {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    padding: 0.25rem 0.625rem;
+    background: var(--paper);
+    border: 1px solid var(--border);
+    color: var(--muted);
+  }
+ 
+  /* ── CONTACT ── */
+  #contact {
+    background: var(--accent-light);
+    border-top: 1px solid var(--border);
+  }
+ 
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+ 
+  .contact-left h2 {
+    font-size: clamp(2rem, 4vw, 3rem);
+    margin-bottom: 1rem;
+  }
+ 
+  .contact-left p {
+    color: var(--muted);
+    font-size: 1rem;
+    margin-bottom: 2rem;
+    max-width: 400px;
+  }
+ 
+  .contact-detail {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .contact-detail strong { color: var(--ink); font-weight: 600; }
+ 
+  .contact-form {
+    background: white;
+    border: 1px solid var(--border);
+    padding: 2rem;
+  }
+ 
+  .form-group { margin-bottom: 1.25rem; }
+ 
+  .form-group label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+    color: var(--muted);
+  }
+ 
+  .form-group input,
+  .form-group textarea {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    font-family: var(--sans);
+    font-size: 14px;
+    border: 1px solid var(--border);
+    background: var(--paper);
+    color: var(--ink);
+    outline: none;
+    transition: border-color 0.2s;
+    resize: vertical;
+  }
+  .form-group input:focus,
+  .form-group textarea:focus {
+    border-color: var(--accent);
+  }
+ 
+  .form-btn {
+    width: 100%;
+    background: var(--accent);
+    color: white;
+    font-family: var(--sans);
+    font-size: 14px;
+    font-weight: 700;
+    padding: 0.9rem;
+    border: none;
+    cursor: pointer;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    transition: background 0.2s;
+  }
+  .form-btn:hover { background: #a83a20; }
+ 
+  /* ── FOOTER ── */
+  footer {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  footer p {
+    font-size: 13px;
+    color: #6b6761;
+    font-family: var(--mono);
+  }
+  .footer-links {
+    display: flex;
+    gap: 1.5rem;
+  }
+  .footer-links a {
+    font-size: 13px;
+    color: #6b6761;
+    text-decoration: none;
+    font-family: var(--mono);
+    transition: color 0.2s;
+  }
+  .footer-links a:hover { color: var(--accent); }
+ 
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    nav { padding: 0 1.25rem; }
+    .nav-links { display: none; }
+    .nav-toggle { display: flex; }
+    section { padding: 4rem 0; }
+    #home { padding-top: 7rem; min-height: auto; }
+    .container-narrow { padding: 0 1.25rem; }
+    .contact-grid { grid-template-columns: 1fr; gap: 2rem; }
+    footer { flex-direction: column; align-items: flex-start; padding: 1.5rem 1.25rem; }
+    .skills-grid { grid-template-columns: 1fr; }
+  }
+ 
+  @media (max-width: 480px) {
+    .projects-grid { grid-template-columns: 1fr; }
+    .hero-cta { flex-direction: column; }
+    .btn-primary-custom, .btn-outline-custom { text-align: center; }
+  }
+ 
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+ 
+<!-- NAV -->
+<nav>
+  <a href="#home" class="nav-logo">alex<span>.</span>sharma</a>
+  <ul class="nav-links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+ 
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#home" onclick="closeMenu()">Home</a>
+  <a href="#skills" onclick="closeMenu()">Skills</a>
+  <a href="#projects" onclick="closeMenu()">Projects</a>
+  <a href="#contact" onclick="closeMenu()">Contact</a>
+</div>
+ 
+<!-- HOME -->
+<section id="home">
+  <div class="container-narrow">
+    <p class="hero-eyebrow">Frontend Developer · Based in India</p>
+    <h1 class="hero-name">
+      Alex
+      <span class="highlight">Sharma.</span>
+    </h1>
+    <p class="hero-tagline">I build fast, accessible, and visually engaging web experiences — from pixel-perfect UIs to API-powered apps.</p>
+    <div class="hero-cta">
+      <a href="#projects" class="btn-primary-custom">View my work</a>
+      <a href="#contact" class="btn-outline-custom">Get in touch</a>
+    </div>
+    <div class="hero-scroll">
+      <span class="scroll-line"></span>
+      <span>Scroll to explore</span>
+    </div>
+  </div>
+</section>
+ 
+<!-- SKILLS -->
+<section id="skills">
+  <div class="container-narrow">
+    <p class="section-tag">What I know</p>
+    <h2 style="font-size: clamp(2rem, 4vw, 3rem); margin-bottom: 1rem;">Skills &amp; tools</h2>
+    <p class="skills-intro">I work across the full frontend stack — from semantic HTML to interactive React applications, with a focus on performance and usability.</p>
+ 
+    <div class="skills-grid">
+      <div class="skill-card">
+        <div class="skill-icon">🏗️</div>
+        <h3>Structure &amp; semantics</h3>
+        <p>Writing clean, accessible HTML5 that communicates meaning to both users and search engines.</p>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">🎨</div>
+        <h3>Styling &amp; layout</h3>
+        <p>CSS3, Flexbox, Grid, and responsive design with Bootstrap 5 and Tailwind for rapid, consistent UIs.</p>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">⚡</div>
+        <h3>JavaScript ES6+</h3>
+        <p>Modern JS fundamentals — arrow functions, destructuring, async/await, modules, and DOM manipulation.</p>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">🔌</div>
+        <h3>APIs &amp; data</h3>
+        <p>Fetching and rendering live data with the Fetch API and Axios, handling errors and loading states gracefully.</p>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">⚛️</div>
+        <h3>React components</h3>
+        <p>Building reusable component trees with hooks, props, and state management for dynamic UIs.</p>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">🔧</div>
+        <h3>Version control</h3>
+        <p>Git workflows, branching strategies, and deploying projects via GitHub Pages and CI/CD pipelines.</p>
+      </div>
+    </div>
+ 
+    <div class="tech-tags">
+      <span class="tech-tag">HTML5</span>
+      <span class="tech-tag">CSS3</span>
+      <span class="tech-tag">JavaScript ES6+</span>
+      <span class="tech-tag">Bootstrap 5</span>
+      <span class="tech-tag">Tailwind CSS</span>
+      <span class="tech-tag">React</span>
+      <span class="tech-tag">Fetch API</span>
+      <span class="tech-tag">Axios</span>
+      <span class="tech-tag">Git</span>
+      <span class="tech-tag">GitHub</span>
+      <span class="tech-tag">VS Code</span>
+      <span class="tech-tag">Figma</span>
+    </div>
+  </div>
+</section>
+ 
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="container-narrow">
+    <p class="section-tag">What I've built</p>
+    <h2 style="font-size: clamp(2rem, 4vw, 3rem); margin-bottom: 0.5rem;">Projects</h2>
+    <p style="color: var(--muted); max-width: 520px; margin-bottom: 0;">A selection of hands-on projects built while developing my frontend skills.</p>
+ 
+    <div class="projects-grid">
+ 
+      <div class="project-card">
+        <div class="project-thumb thumb-weather">
+          <div class="project-thumb-inner">🌤️</div>
+          <span class="project-badge">API · JS</span>
+        </div>
+        <div class="project-body">
+          <div class="project-stack">
+            <span class="stack-tag">HTML</span>
+            <span class="stack-tag">CSS</span>
+            <span class="stack-tag">JavaScript</span>
+            <span class="stack-tag">OpenWeather API</span>
+          </div>
+          <h3>Weather Dashboard</h3>
+          <p>A real-time weather app that fetches current conditions and a 5-day forecast using the OpenWeather API. Includes city search and unit toggle.</p>
+          <div class="project-links">
+            <a href="#" aria-label="Live demo">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15,3 21,3 21,9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+              Live demo
+            </a>
+            <a href="#" aria-label="Source code">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+              GitHub
+            </a>
+          </div>
+        </div>
+      </div>
+ 
+      <div class="project-card">
+        <div class="project-thumb thumb-todo">
+          <div class="project-thumb-inner">✅</div>
+          <span class="project-badge">React · Hooks</span>
+        </div>
+        <div class="project-body">
+          <div class="project-stack">
+            <span class="stack-tag">React</span>
+            <span class="stack-tag">useState</span>
+            <span class="stack-tag">localStorage</span>
+            <span class="stack-tag">CSS Modules</span>
+          </div>
+          <h3>Task Manager App</h3>
+          <p>A React-based todo application with drag-and-drop reordering, category filters, and persistent storage via localStorage.</p>
+          <div class="project-links">
+            <a href="#" aria-label="Live demo">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15,3 21,3 21,9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+              Live demo
+            </a>
+            <a href="#" aria-label="Source code">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+              GitHub
+            </a>
+          </div>
+        </div>
+      </div>
+ 
+      <div class="project-card">
+        <div class="project-thumb thumb-quiz">
+          <div class="project-thumb-inner">🧠</div>
+          <span class="project-badge">JS · API</span>
+        </div>
+        <div class="project-body">
+          <div class="project-stack">
+            <span class="stack-tag">JavaScript</span>
+            <span class="stack-tag">Fetch API</span>
+            <span class="stack-tag">Bootstrap 5</span>
+            <span class="stack-tag">Open Trivia DB</span>
+          </div>
+          <h3>Quiz Application</h3>
+          <p>An interactive trivia quiz that pulls questions from the Open Trivia DB API. Features category selection, score tracking, and a timer per question.</p>
+          <div class="project-links">
+            <a href="#" aria-label="Live demo">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15,3 21,3 21,9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+              Live demo
+            </a>
+            <a href="#" aria-label="Source code">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+              GitHub
+            </a>
+          </div>
+        </div>
+      </div>
+ 
+      <div class="project-card">
+        <div class="project-thumb thumb-gallery">
+          <div class="project-thumb-inner">🖼️</div>
+          <span class="project-badge">CSS · Grid</span>
+        </div>
+        <div class="project-body">
+          <div class="project-stack">
+            <span class="stack-tag">HTML</span>
+            <span class="stack-tag">CSS Grid</span>
+            <span class="stack-tag">Flexbox</span>
+            <span class="stack-tag">Vanilla JS</span>
+          </div>
+          <h3>Responsive Image Gallery</h3>
+          <p>A masonry-style photo gallery with lightbox view, category filtering, and infinite scroll. Fully responsive with CSS Grid and media queries.</p>
+          <div class="project-links">
+            <a href="#" aria-label="Live demo">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15,3 21,3 21,9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+              Live demo
+            </a>
+            <a href="#" aria-label="Source code">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+              GitHub
+            </a>
+          </div>
+        </div>
+      </div>
+ 
+    </div>
+  </div>
+</section>
+ 
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container-narrow">
+    <div class="contact-grid">
+      <div class="contact-left">
+        <p class="section-tag">Say hello</p>
+        <h2>Let's work together</h2>
+        <p>Whether you're looking to collaborate on a project, have feedback, or just want to connect — I'd love to hear from you.</p>
+        <div class="contact-detail">
+          <span>📧</span>
+          <span><strong>alex.sharma@email.com</strong></span>
+        </div>
+        <div class="contact-detail">
+          <span>📍</span>
+          <span><strong>India · Open to remote</strong></span>
+        </div>
+        <div class="contact-detail">
+          <span>💼</span>
+          <span><strong>github.com/alexsharma</strong></span>
+        </div>
+      </div>
+ 
+      <div class="contact-form">
+        <div class="form-group">
+          <label for="name">Your name</label>
+          <input type="text" id="name" placeholder="Alex Sharma" autocomplete="name">
+        </div>
+        <div class="form-group">
+          <label for="email">Email address</label>
+          <input type="email" id="email" placeholder="alex@example.com" autocomplete="email">
+        </div>
+        <div class="form-group">
+          <label for="message">Message</label>
+          <textarea id="message" rows="5" placeholder="Tell me about your project…"></textarea>
+        </div>
+        <button class="form-btn" onclick="handleSubmit()">Send message →</button>
+      </div>
+    </div>
+  </div>
+</section>
+ 
+<!-- FOOTER -->
+<footer>
+  <p>© 2025 Alex Sharma. Built with HTML, CSS &amp; Bootstrap.</p>
+  <div class="footer-links">
+    <a href="https://github.com" target="_blank" rel="noopener">GitHub</a>
+    <a href="https://linkedin.com" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="#home">Back to top ↑</a>
+  </div>
+</footer>
+ 
+<script>
+  const toggle = document.getElementById('navToggle');
+  const menu = document.getElementById('mobileMenu');
+ 
+  toggle.addEventListener('click', () => {
+    const open = menu.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', open);
+  });
+ 
+  function closeMenu() {
+    menu.classList.remove('open');
+    toggle.setAttribute('aria-expanded', false);
+  }
+ 
+  function handleSubmit() {
+    const name = document.getElementById('name').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const message = document.getElementById('message').value.trim();
+    if (!name || !email || !message) {
+      alert('Please fill in all fields before sending.');
+      return;
+    }
+    alert('Thanks, ' + name + '! Your message has been sent.');
+    document.getElementById('name').value = '';
+    document.getElementById('email').value = '';
+    document.getElementById('message').value = '';
+  }
+ 
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        const top = target.getBoundingClientRect().top + window.scrollY - 60;
+        window.scrollTo({ top, behavior: 'smooth' });
+      }
+    });
+  });
+</script>
+</body>
+</html>
